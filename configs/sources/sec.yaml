@@ -1,0 +1,15 @@
+schema_version: sbsec-policy.v0
+source_id: sec-edgar
+requests_per_second: 8.0
+maximum_allowed_requests_per_second: 10.0
+user_agent_product: SpreadingBench/2
+contact_email_env: SPREADING_BENCH_SEC_CONTACT
+accept_encoding: gzip, deflate
+retry_statuses:
+  - 429
+  - 500
+  - 502
+  - 503
+  - 504
+maximum_retries: 3
+raw_cache_contract: complete-response-v0

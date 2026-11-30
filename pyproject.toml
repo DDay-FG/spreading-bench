@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spreading-bench"
+version = "0.1.0"
+description = "Open verifier, reward-soundness harness, and control plane for financial statement spreading"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Darrell Day" }]
+requires-python = ">=3.11,<3.15"
+keywords = [
+  "financial-statements",
+  "benchmark",
+  "rl-environment",
+  "verifier",
+  "accounting",
+]
+dependencies = [
+  "anyio>=4.9,<5",
+  "httpx>=0.28,<1",
+  "orjson>=3.10,<4",
+  "pydantic>=2.11,<3",
+  "pyyaml>=6,<7",
+  "typer>=0.16,<1",
+]
+
+[project.scripts]
+spreading-bench = "spreading_bench.cli:app"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.135,<7",
+  "mypy>=1.16,<2",
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.0,<2",
+  "ruff>=0.12,<1",
+  "types-pyyaml>=6.0.12,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spreading_bench"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config --import-mode=importlib"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+strict = true
+packages = ["spreading_bench"]
+
+[[tool.mypy.overrides]]
+module = "yaml"
+ignore_missing_imports = true

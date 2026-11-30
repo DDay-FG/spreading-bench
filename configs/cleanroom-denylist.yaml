@@ -1,0 +1,19 @@
+schema_version: sbcleanroom-denylist.v0
+aliases:
+  - prohibited-external-benchmark
+  - prohibited-external-benchmark-100k
+hosts:
+  - prohibited.example.invalid
+path_fragments:
+  - /prohibited-external-benchmark
+  - prohibited-external-benchmark-100k
+material_types:
+  - paper
+  - dataset-card
+  - dataset
+  - repository
+  - readme
+  - api-metadata
+  - example
+  - model
+  - mirror

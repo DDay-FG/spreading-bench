@@ -1,0 +1,14 @@
+schema_version: sbproject.v0
+project_slug: spreading-bench
+project_root: .
+benchmark_version: spreading-bench.v2
+taxonomy_version: sbtax.v0
+execution_gate: control-plane-only
+cleanroom_denylist_sha256: 44527c72ca5d00696d2e9d590d99a765146982bdc9945fdac41879aed6828407
+external_actions:
+  collection: blocked
+  remote_creation: blocked
+  push: blocked
+  model_execution: blocked
+  freeze_timestamp_submission: blocked
+  publication: blocked
